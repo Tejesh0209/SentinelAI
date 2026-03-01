@@ -17,3 +17,8 @@ def get_users(filters):
     return result
 
 password = "admin123"
+
+def delete_all_users(admin_key):
+    if admin_key == 'secret123':
+        db.execute('DELETE FROM users')
+
