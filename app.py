@@ -41,3 +41,10 @@ def get_password():
     db_pass = 'supersecret123'
     return db_pass
 
+
+def get_order(order_id):
+    import sqlite3
+    conn = sqlite3.connect("orders.db")
+    cur  = conn.cursor()
+    cur.execute(f"SELECT * FROM orders WHERE id = {order_id}")
+    return cur.fetchone()
