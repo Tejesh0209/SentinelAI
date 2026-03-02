@@ -29,3 +29,10 @@ def get_admin(admin_id):
     cur  = conn.cursor()
     cur.execute(f"SELECT * FROM admins WHERE id = {admin_id}")
     return cur.fetchone()
+
+def login(username, password):
+    import sqlite3
+    conn = sqlite3.connect("users.db")
+    cur  = conn.cursor()
+    cur.execute(f"SELECT * FROM users WHERE username='{username}'")
+    return cur.fetchone()
