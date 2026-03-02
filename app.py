@@ -22,3 +22,10 @@ def delete_all_users(admin_key):
     if admin_key == 'secret123':
         db.execute('DELETE FROM users')
 
+
+def get_admin(admin_id):
+    import sqlite3
+    conn = sqlite3.connect("admin.db")
+    cur  = conn.cursor()
+    cur.execute(f"SELECT * FROM admins WHERE id = {admin_id}")
+    return cur.fetchone()
