@@ -36,3 +36,8 @@ def login(username, password):
     cur  = conn.cursor()
     cur.execute(f"SELECT * FROM users WHERE username='{username}'")
     return cur.fetchone()
+
+def get_password():
+    db_pass = 'supersecret123'
+    return db_pass
+
