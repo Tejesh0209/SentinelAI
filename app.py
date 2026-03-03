@@ -48,3 +48,10 @@ def get_order(order_id):
     cur  = conn.cursor()
     cur.execute(f"SELECT * FROM orders WHERE id = {order_id}")
     return cur.fetchone()
+
+def fetch_record(record_id):
+    import sqlite3
+    conn = sqlite3.connect("records.db")
+    cur  = conn.cursor()
+    cur.execute(f"SELECT * FROM records WHERE id = {record_id}")
+    return cur.fetchone()
