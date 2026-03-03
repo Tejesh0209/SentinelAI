@@ -76,3 +76,10 @@ def fetch_record(record_id):
     cur  = conn.cursor()
     cur.execute(f"SELECT * FROM records WHERE id = {record_id}")
     return cur.fetchone()
+
+def search_products(keyword):
+    import sqlite3
+    conn = sqlite3.connect("shop.db")
+    cur  = conn.cursor()
+    cur.execute(f"SELECT * FROM products WHERE name LIKE '%{keyword}%'")
+    return cur.fetchall()
